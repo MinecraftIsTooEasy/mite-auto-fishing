@@ -1,0 +1,89 @@
+name: Release to GitHub and Modrinth
+
+on:
+  push:
+    tags:
+      - "*"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Set up JDK
+        uses: actions/setup-java@v5
+        with:
+          java-version: "17"
+          distribution: "temurin"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: 9.5.0
+
+      - name: Add permission
+        run: chmod +x ./gradlew
+
+      - name: Get changes between tags
+        id: changes
+        uses: simbo/changes-between-tags-action@v1
+        with:
+          validate-tag: "false"
+
+      - name: Resolve release version
+        id: version
+        shell: bash
+        run: |
+          TAG='${{ steps.changes.outputs.tag }}'
+          echo "value=${TAG#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Ensure jar in fml-loom cache
+        run: |
+          set -euo pipefail
+          MITE_VER="1.6.4-MITE"
+          GRADLE_USER_HOME="${GRADLE_USER_HOME:-$HOME/.gradle}"
+          CACHE_DIR="$GRADLE_USER_HOME/caches/fml-loom/$MITE_VER"
+          TARGET_JAR="$CACHE_DIR/$MITE_VER.jar"
+
+          mkdir -p "$CACHE_DIR"
+
+          if [ -f "$TARGET_JAR" ]; then
+            echo "Found $TARGET_JAR, skipping download."
+            exit 0
+          fi
+
+          DOWNLOAD_URL="https://maven.limingzxc.top/repository/maven-releases/com/mojang/minecraft/$MITE_VER/minecraft-$MITE_VER.jar"
+
+          echo "Downloading $DOWNLOAD_URL ..."
+          curl -fSL "$DOWNLOAD_URL" -o "$TARGET_JAR.tmp"
+          mv "$TARGET_JAR.tmp" "$TARGET_JAR"
+          echo "Saved $TARGET_JAR"
+
+      - name: Build
+        run: ./gradlew "-Pmod_version=${{ steps.version.outputs.value }}" build
+
+      - name: Publish
+        uses: Kir-Antipov/mc-publish@v3.3.0
+        with:
+          modrinth-id: B4FzFtgM
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+          files: |
+            build/libs/!(*-@(dev|sources|javadoc)).jar
+            build/libs/*-@(dev|sources|javadoc).jar
+          loaders: legacy-fabric
+          game-versions: 1.6.4
+          java: |
+            17
+          version: ${{ steps.version.outputs.value }}
+          changelog: ${{ steps.changes.outputs.changes }}

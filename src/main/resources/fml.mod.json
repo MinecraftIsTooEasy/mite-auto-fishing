@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "${id}",
+  "version": "${version}",
+  "depends": {
+    "fishmodloader": ">=3.0.0"
+  },
+  "environment": "*",
+  "name": "${name}",
+  "description": "Automatically casts, reels in catches, and recasts the fishing rod.",
+  "authors": [
+    "Wensc",
+    "Debris",
+    "Inf1nlty"
+  ],
+  "entrypoints": {
+    "main": [
+      "org.moddedmite.autofishing.AutoFishing"
+    ]
+  },
+  "mixins": [
+    "autofishing.mixins.json"
+  ]
+}
