@@ -43,6 +43,9 @@ dependencies {
     implementation "com.github.MinecraftIsTooEasy:RustedIronCore:1.5.5"
     implementation "com.github.MinecraftIsTooEasy:RustedIronCore:1.5.5:sources"
 
+    compileOnly "com.github.MinecraftIsTooEasy:Carpet:1.0.4"
+    localRuntime "com.github.MinecraftIsTooEasy:Carpet:1.0.4"
+
     localRuntime "com.github.MinecraftIsTooEasy:Gson:2.10.1"
     localRuntime "com.github.MinecraftIsTooEasy:FastUtil:8.5.12"
 }
