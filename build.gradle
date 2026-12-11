@@ -17,6 +17,7 @@ base {
 }
 
 repositories {
+    mavenLocal()
     maven {
         name = "Spongepowered"
         url = "https://repo.spongepowered.org/repository/maven-public/"
@@ -38,16 +39,19 @@ dependencies {
     fml "com.github.MinecraftIsTooEasy:FishModLoader:3.4.2"
     implementation "com.github.MinecraftIsTooEasy:FishModLoader:3.4.2"
 
-    implementation "com.github.MinecraftIsTooEasy:ManyLib:2.3.1"
+    implementation "com.github.MinecraftIsTooEasy:ManyLib:2.3.0"
     implementation "com.github.MinecraftIsTooEasy:ModMenu:10.1.1"
-    implementation "com.github.MinecraftIsTooEasy:RustedIronCore:1.5.5"
-    implementation "com.github.MinecraftIsTooEasy:RustedIronCore:1.5.5:sources"
+    implementation "org.moddedmite:rusted-iron-core:1.6.0"
 
-    compileOnly "com.github.MinecraftIsTooEasy:Carpet:1.0.4"
-    localRuntime "com.github.MinecraftIsTooEasy:Carpet:1.0.4"
+    compileOnly "org.moddedmite:carpet:1.0.5"
+    localRuntime "org.moddedmite:carpet:1.0.5"
 
     localRuntime "com.github.MinecraftIsTooEasy:Gson:2.10.1"
     localRuntime "com.github.MinecraftIsTooEasy:FastUtil:8.5.12"
+
+    localRuntime "org.moddedmite:modern-mite:3.8.2"
+    localRuntime "org.moddedmite:omc:3.0.1"
+    localRuntime "org.moddedmite:ommc:1.4.6"
 }
 
 def fmlResolvedFile = configurations.fml.singleFile

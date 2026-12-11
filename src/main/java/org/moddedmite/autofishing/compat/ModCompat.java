@@ -11,4 +11,16 @@ public final class ModCompat {
     public static boolean isCarpetFakePlayer(EntityPlayer player) {
         return HAS_CARPET && CarpetIntegration.isFakePlayer(player);
     }
+
+    public static boolean tryEat(EntityPlayer player) {
+        return HAS_CARPET && CarpetIntegration.tryEat(player);
+    }
+
+    public static boolean isInventoryOpen(EntityPlayer player) {
+        return HAS_CARPET && CarpetIntegration.isInventoryOpen(player);
+    }
+
+    public static boolean isPerformingActions(EntityPlayer player) {
+        return HAS_CARPET && CarpetIntegration.isPerformingActions(player);
+    }
 }

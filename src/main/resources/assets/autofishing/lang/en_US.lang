@@ -1,2 +1,6 @@
 autofishing.hint.enabled=Auto fishing enabled
 autofishing.hint.disabled=Auto fishing disabled
+
+config.menu.name.AutoFishing=AutoFishing
+config.name.autofishing.preserveLastDurability=Preserve the last durability point
+config.comment.autofishing.preserveLastDurability=Protect the last point during automatic casting and reeling. Manual fishing is unaffected. Multiplayer uses the server's setting; changing this client's option does not change a remote server.

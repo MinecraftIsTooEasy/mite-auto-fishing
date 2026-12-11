@@ -1,9 +1,11 @@
 package org.moddedmite.autofishing.mixins.item;
 
+import moddedmite.rustedironcore.api.chat.TextColor;
+import moddedmite.rustedironcore.api.chat.TextComponent;
 import net.minecraft.EntityPlayer;
 import net.minecraft.ItemFishingRod;
+import org.moddedmite.autofishing.AutoFishing;
 import org.moddedmite.autofishing.AutoFishingPlayerAccess;
-import org.moddedmite.autofishing.client.HotbarHint;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -19,6 +21,8 @@ public abstract class ItemFishingRodClientMixin {
         }
 
         boolean enabled = ((AutoFishingPlayerAccess) player).autoFishing$toggle();
-        HotbarHint.showToggleState(player, enabled);
+        AutoFishing.TOGGLE_HINT.show(player,
+                TextComponent.translatable(enabled ? "autofishing.hint.enabled" : "autofishing.hint.disabled")
+                        .withStyle(style -> style.withColor(TextColor.parse(enabled ? "green" : "red"))));
     }
 }

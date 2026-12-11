@@ -1,6 +1,7 @@
 package org.moddedmite.autofishing.compat.carpet;
 
-import com.inf1nlty.carpet.util.FakePlayerController;
+import carpet.inventory.FakePlayerInventory;
+import carpet.util.FakePlayerController;
 import net.minecraft.EntityPlayer;
 import net.minecraft.ServerPlayer;
 
@@ -15,5 +16,17 @@ public final class CarpetIntegration {
         }
 
         return FakePlayerController.isKnownFakeName(player.getCommandSenderName());
+    }
+
+    public static boolean tryEat(EntityPlayer player) {
+        return player instanceof ServerPlayer serverPlayer && FakePlayerController.tryEat(serverPlayer);
+    }
+
+    public static boolean isInventoryOpen(EntityPlayer player) {
+        return FakePlayerInventory.isOpen(player);
+    }
+
+    public static boolean isPerformingActions(EntityPlayer player) {
+        return player instanceof ServerPlayer serverPlayer && FakePlayerController.isPerformingActions(serverPlayer);
     }
 }

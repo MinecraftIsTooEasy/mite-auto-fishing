@@ -3,7 +3,9 @@
   "id": "${id}",
   "version": "${version}",
   "depends": {
-    "fishmodloader": ">=3.0.0"
+    "fishmodloader": ">=3.0.0",
+    "many-lib": ">=2.3.0",
+    "rusted_iron_core": ">=1.6.0"
   },
   "environment": "*",
   "name": "${name}",
@@ -16,6 +18,9 @@
   "entrypoints": {
     "main": [
       "org.moddedmite.autofishing.AutoFishing"
+    ],
+    "modmenu": [
+      "org.moddedmite.autofishing.client.compat.ModMenuIntegration"
     ]
   },
   "mixins": [
